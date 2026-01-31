@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: leafauto_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leafauto
+      POSTGRES_PASSWORD: leafauto_password
+      POSTGRES_DB: leafauto
+    ports:
+      - "5432:5432"
+    volumes:
+      - leafauto_pgdata:/var/lib/postgresql/data
+
+volumes:
+  leafauto_pgdata:
